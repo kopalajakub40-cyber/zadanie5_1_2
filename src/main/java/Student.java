@@ -21,7 +21,7 @@ public class Student {
     public int GetIndexNumber() {return IndexNumber;} 
     public String GetDateOfBirth() {return dateOfBirth;}
 
-    @Override
+    
     public String toString() {
         return Name + " " + Nazwisko + " " + Integer.toString(Age) + " " + Integer.toString(IndexNumber) + " " + dateOfBirth; 
     }

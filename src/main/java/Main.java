@@ -58,6 +58,23 @@ class Main {
             System.out.println("Wystąpił błąd podczas zapisu danych: " + e.getMessage());
         }
     }
+    private static void findStudentByIndexFromConsole(Service s, Scanner scanner) {
+        System.out.print("Podaj numer indeksu: ");
+        try {
+            int index = Integer.parseInt(scanner.nextLine());
+            Student found = s.findStudentByIndex(index);
+
+            if (found != null) {
+                System.out.println("Znaleziono studenta: " + found.toString());
+            } else {
+                System.out.println("Brak studenta o indeksie: " + index);
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Błąd: Numer indeksu musi być liczbą!");
+        } catch (IOException e) {
+            System.out.println("Wystąpił błąd podczas odczytu bazy: " + e.getMessage());
+        }
+    }
   public static void main(String[] args) {
       Service s = new Service();
       Scanner scanner = new Scanner(System.in);
@@ -70,6 +87,7 @@ class Main {
           System.out.println("\n--- MENU ---");
           System.out.println("1. Dodaj nowego studenta");
           System.out.println("2. Wyświetl wszystkich studentów");
+          System.out.println("3.Wyszukaj studenta po indeksie");
           System.out.println("0. Zakończ program");
           System.out.print("Wybierz opcję: ");
 
@@ -89,6 +107,9 @@ class Main {
                 break;
             case 2:
                 printAllStudents(s);
+                break;
+            case 3:
+                findStudentByIndexFromConsole(s, scanner);
                 break;
             case 0:
                 System.out.println("Dziękuję za skorzystanie z programu. Koniec.");

@@ -43,7 +43,14 @@ public class Service {
     reader.close();
     return ret;
   }
-  public Student findStudentByName(String name) {
-    return null;
+  //Wyszukiwanie zrobione po indeksie.
+  public Student findStudentByIndex(int indexNumber) throws IOException {
+      Collection<Student> students = getStudents();
+      for (Student student : students) {
+          if (student.GetIndexNumber() == indexNumber) {
+              return student; 
+          }
+      }
+      return null;
   }
 }

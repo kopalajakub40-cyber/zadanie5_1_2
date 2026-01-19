@@ -7,3 +7,4 @@ kuba kopala 21 1
 staszek kowalski 24 2
 staszek jakis 65 1
 kuba kopala 22 1 05.05.2004
+kuba staniszewski 22 2 05.05.2004
